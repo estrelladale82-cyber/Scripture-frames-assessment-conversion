@@ -1,0 +1,59 @@
+// 🏷️ TS: We only need React's type descriptions here, not its code — hence "import type".
+import type * as React from "react"
+
+import { cn } from "@/lib/utils"
+
+// 🏷️ TS: React.ComponentProps<"div"> means "accept everything a normal <div>
+// accepts" (className, id, onClick, children...). We borrow React's own
+// description instead of writing our own.
+function Card({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      className={cn(
+        "rounded-sm border border-hairline bg-card text-ink",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div className={cn("flex flex-col gap-1.5 p-5", className)} {...props} />
+  )
+}
+
+function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
+  return (
+    <h3
+      className={cn("font-display text-lg font-medium leading-tight", className)}
+      {...props}
+    />
+  )
+}
+
+function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
+  return (
+    <p className={cn("text-sm text-forest-light", className)} {...props} />
+  )
+}
+
+function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+  return <div className={cn("p-5 pt-0", className)} {...props} />
+}
+
+function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div className={cn("flex items-center p-5 pt-0", className)} {...props} />
+  )
+}
+
+export {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+}
