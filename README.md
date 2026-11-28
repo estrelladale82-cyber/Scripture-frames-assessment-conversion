@@ -1,5 +1,25 @@
-# Scripture Frames — Product Catalog SPA
+## TypeScript Migration
 
+This project was originally built in JavaScript and has been fully converted
+to **TypeScript** as an AltSchool Africa assignment.
+
+**What changed**
+- All `.jsx`/`.js` files converted to `.tsx`/`.ts`
+- Added a `src/types/product.ts` file defining the `Product`, `NewProduct`,
+  `Category` and `CategoryOption` types used across the app
+- Typed every component's props with interfaces
+- Typed React state with generics (e.g. `useState<Product[]>`)
+- Typed the form with React Hook Form generics (`useForm<FormValues>`)
+- Typed the Error Boundary class component's props and state
+- Typed the shadcn/ui components using React's built-in `ComponentProps`
+- The build now runs a type check (`tsc -b`) before every deploy,
+  so type errors are caught before they reach the live site
+
+**Live (TypeScript version):** [scripture-frames-ts-conversion.netlify.app]
+
+
+# Scripture Frames — Product Catalog SPA
+**Original (JavaScript version):** https://scripture-frames-spa.netlify.app
 A single-page React catalog for a fictional online shop selling
 scripture-centered wall and desk frames. This was built as the Second
 Semester Examination project for the Frontend Engineering Course offered
